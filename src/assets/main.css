@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-neutral-800 font-sans antialiased; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-neutral-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary-400 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary-500; }
+  ::selection { @apply bg-primary-100 text-primary-900; }
+}
+
+@layer components {
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-primary-500 hover:bg-primary-600
+           text-white font-semibold rounded-xl transition-all duration-300
+           shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline-green {
+    @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-primary-500
+           text-primary-600 hover:bg-primary-500 hover:text-white font-semibold
+           rounded-xl transition-all duration-300 hover:shadow-md hover:-translate-y-0.5;
+  }
+  .btn-outline-pink {
+    @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-pink-400
+           text-pink-600 hover:bg-pink-500 hover:text-white font-semibold
+           rounded-xl transition-all duration-300 hover:shadow-md hover:-translate-y-0.5;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em]
+           uppercase text-primary-600 mb-3;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-black text-neutral-900 mb-3 leading-tight;
+  }
+  .section-subtitle {
+    @apply text-neutral-500 text-lg max-w-2xl mx-auto leading-relaxed;
+  }
+  .section-divider {
+    @apply w-14 h-1 rounded-full bg-gradient-to-r from-primary-500 to-pink-400;
+  }
+
+  /* Light white card */
+  .card {
+    @apply bg-white border border-neutral-200 rounded-2xl p-6
+           shadow-sm hover:shadow-lg hover:-translate-y-1.5
+           hover:border-primary-200 transition-all duration-300;
+  }
+  .card-pink {
+    @apply bg-white border border-neutral-200 rounded-2xl p-6
+           shadow-sm hover:shadow-lg hover:-translate-y-1.5
+           hover:border-pink-200 transition-all duration-300;
+  }
+  /* Dark editor-style card — inspired by the reference image */
+  .card-dark {
+    @apply bg-[#1a1a2e] border border-[#2d2d4e] rounded-2xl p-6
+           transition-all duration-300 cursor-default;
+  }
+  .card-dark:hover {
+    border-color: rgba(34,197,94,0.45);
+    box-shadow: 0 0 0 1px rgba(34,197,94,0.15), 0 8px 32px rgba(34,197,94,0.12);
+    transform: translateY(-4px);
+  }
+
+  .tag-green {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full
+           bg-primary-50 text-primary-700 border border-primary-200;
+  }
+  .tag-pink {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full
+           bg-pink-50 text-pink-700 border border-pink-200;
+  }
+  .tag-dark {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full
+           bg-primary-900/40 text-primary-300 border border-primary-700/40;
+  }
+  .tag { @apply tag-green; }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 via-primary-400 to-pink-400
+           bg-clip-text text-transparent;
+  }
+  .gradient-text-pink {
+    @apply bg-gradient-to-r from-pink-500 to-primary-400 bg-clip-text text-transparent;
+  }
+
+  /* Dark-themed code block */
+  .code-block {
+    @apply font-mono text-sm bg-[#0d1117] text-primary-300 rounded-2xl p-5
+           border border-[#21262d];
+  }
+
+  .badge-green {
+    @apply px-3 py-1 text-xs font-bold rounded-full bg-primary-100 text-primary-700;
+  }
+  .badge-pink {
+    @apply px-3 py-1 text-xs font-bold rounded-full bg-pink-100 text-pink-700;
+  }
+
+  /* Glow effect used on hover (apply via JS or inline) */
+  .glow-green {
+    box-shadow: 0 0 20px rgba(34,197,94,0.25), 0 0 40px rgba(34,197,94,0.10);
+  }
+  .glow-pink {
+    box-shadow: 0 0 20px rgba(236,72,153,0.25), 0 0 40px rgba(236,72,153,0.10);
+  }
+}
+
+@layer utilities {
+  .animation-delay-100  { animation-delay: 100ms; }
+  .animation-delay-200  { animation-delay: 200ms; }
+  .animation-delay-300  { animation-delay: 300ms; }
+  .animation-delay-400  { animation-delay: 400ms; }
+  .animation-delay-500  { animation-delay: 500ms; }
+  .animation-delay-600  { animation-delay: 600ms; }
+  .animation-delay-700  { animation-delay: 700ms; }
+  .animation-delay-800  { animation-delay: 800ms; }
+  .text-balance { text-wrap: balance; }
+}
